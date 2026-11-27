@@ -58,6 +58,20 @@ git push -u origin main
 GitHub 저장소 → Settings → Pages → Source를 `Deploy from a branch`, 브랜치 `main` / 폴더 `/ (root)`로 지정하면
 `https://irudaon.github.io/pickle-hq/` 에서 열립니다.
 
+### 현재 배포 상태 (2026-11-28)
+
+- 접속 주소: **https://irudaon.github.io/pickle-hq/** (HTTP 200, HTTPS 적용)
+- 배포 소스: `gh-pages` 브랜치 / `/(root)` — Pickle의 GitHub 연결에 Pages 설정 권한이 없어 API로 `main` 지정이 안 되어,
+  같은 내용을 `gh-pages` 브랜치로 푸시해 Pages가 자동 생성되었습니다.
+- 그래서 **내용을 고칠 때는 `main`과 `gh-pages` 두 브랜치에 모두 푸시**해야 사이트에 반영됩니다.
+
+```bash
+git push origin main
+git push origin main:gh-pages
+```
+
+- 나중에 소스를 `main` 하나로 정리하려면 저장소 → Settings → Pages에서 Branch를 `main` / `/(root)`로 바꾸면 됩니다.
+
 ## 확인한 것
 
 - 실제 Chrome(Playwright Chromium)에서 1440·1024·390·360px 렌더 확인 — 파트 배지 겹침 0건, 방 밖으로 나간 배지 0건, 가로 스크롤 없음, 콘솔 오류 0건.
