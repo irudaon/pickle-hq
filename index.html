@@ -476,6 +476,64 @@
   .compose-box textarea::placeholder{color:#B7A896}
   .btn--send{width:38px;height:38px;padding:0;flex:0 0 38px;border-radius:12px}
 
+  /* 채팅 · GitHub 공유(chat.json) */
+  .chat-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 9px}
+  .chat-sync{
+    display:inline-flex;align-items:center;gap:6px;
+    height:26px;padding:0 9px;border-radius:999px;
+    border:1px solid var(--line);background:var(--paper);
+    font-size:10.5px;font-weight:800;color:var(--ink-2);white-space:nowrap;
+  }
+  .chat-sync .dot{width:6px;height:6px;border-radius:50%;background:var(--butter);flex:0 0 6px}
+  .chat-sync[data-mode="read"]{background:var(--sky-soft);border-color:#CDE8F3;color:#256D89}
+  .chat-sync[data-mode="read"] .dot{background:#4CAF7D}
+  .chat-sync[data-mode="write"]{background:var(--green-bg);border-color:#CFEBD9;color:var(--green)}
+  .chat-sync[data-mode="write"] .dot{background:#4CAF7D;animation:pulse 2s infinite}
+  .chat-sync[data-mode="err"]{background:#FEF5F3;border-color:#F3D3CD;color:#B4544A}
+  .chat-sync[data-mode="err"] .dot{background:#D9695A}
+  .chat-sync[data-mode="reading"] .dot{background:var(--butter);animation:pulse 1s infinite}
+  .chat-bar .spacer{margin-left:auto}
+  .chat-bar .btn{height:26px;padding:0 9px;font-size:10.5px;border-radius:999px;gap:4px}
+  .chat-bar .btn .ico{width:12px;height:12px;stroke-width:2.1}
+  .chat-bar .btn[data-state="off"]{border-color:#E3D1BB;background:#FFF7E4;color:#8A6A2E}
+  .chat-note{
+    display:flex;align-items:flex-start;gap:4px;flex-wrap:wrap;
+    font-size:10.6px;line-height:1.6;color:var(--muted);
+    margin:0 0 10px;padding:7px 10px;border-radius:11px;
+    background:#FBF6EC;border:1px dashed var(--line);
+  }
+  .chat-note b{color:var(--ink-2);font-weight:800;font-variant-numeric:tabular-nums}
+  .chat-note button{
+    border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--wood);
+    text-decoration:underline;text-underline-offset:2px;
+  }
+  .chat-note[data-tone="ok"]{background:#F4FBF7;border-color:#D6EEE2;color:#4F7A64}
+  .msg-to{
+    font-size:9.5px;font-weight:800;color:#7C6853;
+    background:#F2E9DA;border:1px solid #E6D9C5;border-radius:999px;padding:1px 6px;white-space:nowrap;
+  }
+  .msg-flag{
+    font-size:9.5px;font-weight:800;color:#B4544A;background:#FEF5F3;
+    border:1px solid #F3D3CD;border-radius:999px;padding:1px 6px;white-space:nowrap;
+  }
+  .compose-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .sender-pick{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--muted)}
+  .sender-pick select{
+    height:26px;border-radius:8px;border:1px solid var(--line);background:#FFFCF6;
+    padding:0 6px;font-size:11px;font-weight:800;outline:none;
+  }
+  .sender-pick select:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(126,200,227,.2)}
+  .compose-to{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .compose-to b{color:#8A6A2E}
+  .steps{margin:8px 0 0;padding-left:18px;font-size:11.2px;line-height:1.72;color:var(--ink-2);list-style:decimal}
+  .steps li{margin-top:2px}
+  .token-row{display:flex;gap:7px}
+  .token-row input{
+    flex:1;min-width:0;height:36px;border-radius:10px;border:1px solid var(--line);
+    background:#FFFCF6;padding:0 10px;font-size:12.5px;outline:none;
+  }
+  .token-row input:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(126,200,227,.22)}
+
   /* 멤버 접이식 */
   .acc{
     max-width:1180px;margin:18px auto 0;
@@ -949,6 +1007,22 @@
         <h2 id="chatTitle">비서실 채팅</h2>
         <span class="hint" id="chatCount"></span>
       </div>
+
+      <div class="chat-bar">
+        <span class="chat-sync" id="chatSync" data-mode="reading" role="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span><span id="chatSyncText">GitHub 확인 중…</span>
+        </span>
+        <span class="spacer"></span>
+        <button class="btn btn--ghost" type="button" id="chatRefreshBtn" aria-label="GitHub 대화방 새로고침">
+          <svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg>새로고침
+        </button>
+        <button class="btn btn--ghost" type="button" id="ghConnectBtn" data-state="off">
+          <span aria-hidden="true">🔑</span><span id="ghConnectText">GitHub 연결</span>
+        </button>
+      </div>
+
+      <p class="chat-note" id="chatGhNote">지금은 이 브라우저에만 저장돼요. <button type="button" id="chatGhNoteBtn">GitHub 토큰을 연결</button>하면 @버터에게 바로 전달돼요.</p>
+
       <ul class="chat-list" id="chatList" aria-live="polite"></ul>
       <p class="empty" id="chatEmpty">아직 대화가 없어요.<br><strong>@후추</strong> 또는 <strong>@버터</strong>를 불러 지시를 남겨 보세요.</p>
 
@@ -964,6 +1038,16 @@
           <button class="btn btn--primary btn--send" id="sendBtn" type="button" aria-label="보내기">
             <svg class="ico"><use href="#i-send"></use></svg>
           </button>
+        </div>
+        <div class="compose-foot">
+          <label class="sender-pick">보내는 사람
+            <select id="chatAuthor" aria-label="보내는 사람">
+              <option value="지연" selected>지연</option>
+              <option value="후추">후추</option>
+              <option value="버터">버터</option>
+            </select>
+          </label>
+          <span class="compose-to" id="chatToText">받는 사람 <b>전체</b></span>
         </div>
       </div>
     </section>
@@ -1016,7 +1100,7 @@
     </div>
   </details>
 
-  <p class="footer-note">이 비서실은 이 브라우저에 저장돼요. Firebase를 연결하면 여러 기기에서 같은 내용을 실시간으로 봅니다.</p>
+  <p class="footer-note">이 비서실은 이 브라우저에 저장돼요. Firebase를 연결하면 여러 기기에서 같은 내용을 실시간으로 봅니다.<br>비서실 채팅은 GitHub 대화방(<code>chat.json</code>)과도 이어져요 — 토큰을 연결하면 @버터가 바로 읽습니다.</p>
 </section>
 
 <!-- ══ 파트 상세 모달 ══ -->
@@ -1107,6 +1191,54 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ══ GitHub 연결 모달 (chat.json 쓰기) ══ -->
+<div class="modal" id="ghModal" hidden>
+  <div class="modal-backdrop" data-gh-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="ghTitle">
+    <header class="modal-head">
+      <div>
+        <h2 id="ghTitle">🔑 GitHub 연결</h2>
+        <p>지연 님의 GitHub 토큰을 <b>이 브라우저에만</b> 저장하고, 채팅을 <code>irudaon/pickle-hq</code>의 <code>chat.json</code>에 바로 씁니다. 토큰은 페이지에 올라가지 않아요.</p>
+      </div>
+      <button class="icon-btn" type="button" data-gh-close="1" aria-label="닫기">
+        <svg class="ico"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+
+    <div class="modal-body">
+      <label class="field" style="margin-top:0">
+        <span class="field-label">Personal access token</span>
+        <input id="ghTokenInput" type="password" autocomplete="off" spellcheck="false"
+               placeholder="github_pat_… 또는 ghp_…">
+      </label>
+      <p class="hint-line">필요한 권한은 하나예요 — 저장소 <code>irudaon/pickle-hq</code>의 <b>Contents: Read and write</b>.</p>
+
+      <details class="rules">
+        <summary>토큰 만드는 순서 보기</summary>
+        <ol class="steps">
+          <li>GitHub 오른쪽 위 프로필 → <b>Settings</b></li>
+          <li>왼쪽 맨 아래 <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b></li>
+          <li><b>Generate new token</b> → 이름 <code>pickle-hq-chat</code>, 만료 기간은 원하는 만큼</li>
+          <li><b>Repository access</b> → <b>Only select repositories</b> → <code>irudaon/pickle-hq</code></li>
+          <li><b>Permissions</b> → <b>Contents</b>를 <b>Read and write</b>로</li>
+          <li><b>Generate token</b> → 나온 토큰을 복사해 위에 붙여넣기</li>
+        </ol>
+        <p class="hint-line" style="margin-top:8px">토큰은 비밀번호처럼 다뤄 주세요. 이 브라우저(localStorage)에만 남고, 다른 기기에서는 다시 붙여넣으면 돼요. 공용 컴퓨터에서는 연결 해제를 눌러 주세요.</p>
+      </details>
+
+      <p class="modal-status" id="ghStatus" role="status"></p>
+      <p class="hint-line">저장 위치: <code>chat.json</code> — <code>gh-pages</code>(홈페이지)와 <code>main</code>(저장소) 두 곳에 같은 내용을 씁니다.</p>
+    </div>
+
+    <footer class="modal-foot">
+      <button class="btn btn--ghost btn--danger" type="button" id="ghDisconnect" hidden>연결 해제</button>
+      <span class="spacer"></span>
+      <button class="btn btn--ghost" type="button" id="ghTestBtn">토큰 확인</button>
+      <button class="btn btn--primary" type="button" id="ghSaveBtn">저장하고 연결</button>
+    </footer>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1115,6 +1247,8 @@
   var LS_STATE = 'pickleHQ.state.v1';
   var LS_DB = 'pickleHQ.dbUrl.v1';
   var LS_MOTION = 'pickleHQ.motion.v1';
+  var LS_GH = 'pickleHQ.ghToken.v1';
+  var LS_AUTHOR = 'pickleHQ.chatAuthor.v1';
   var MEMBERS = {
     huchu: { name: '후추', glyph: 'ㅎ', role: '메인 비서' },
     butter: { name: '버터', glyph: 'ㅂ', role: '서브 비서' }
@@ -1122,11 +1256,13 @@
   var STATUS_LIST = ['작업 중', '대기 중', '휴식 중'];
   var PHRASE = { '작업 중': '일하는 중…', '대기 중': '기다리는 중', '휴식 중': '잠깐 쉬는 중' };
   var ASSIGNEES = ['후추', '버터', '둘 다'];
+  var AUTHORS = ['지연', '후추', '버터'];
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   var state, dbUrl = '', es = null, pullTimer = null, pulling = false, polling = null;
+  var ghToken = '', ghRepoInfo = null, chatLoading = false, chatSyncMode = 'read', chatReadAt = '';
   var filter = 'all';
   var syncMode = 'local';
   var noteTimers = {};
@@ -1310,8 +1446,10 @@
     return {
       id: String(id),
       author: typeof m.author === 'string' && m.author ? m.author.slice(0, 20) : '지연',
+      to: typeof m.to === 'string' && m.to ? m.to.slice(0, 10) : '',
       text: typeof m.text === 'string' ? m.text.slice(0, 2000) : '',
-      ts: typeof m.ts === 'number' ? m.ts : Date.now()
+      ts: typeof m.ts === 'number' ? m.ts : Date.now(),
+      pending: !!m.pending
     };
   }
 
@@ -1694,6 +1832,18 @@
     time.textContent = fmtTime(m.ts);
     meta.appendChild(author);
     meta.appendChild(time);
+    if (m.to && m.to !== '전체') {
+      var toTag = document.createElement('span');
+      toTag.className = 'msg-to';
+      toTag.textContent = '→ ' + m.to;
+      meta.appendChild(toTag);
+    }
+    if (m.pending && ghToken) {
+      var flag = document.createElement('span');
+      flag.className = 'msg-flag';
+      flag.textContent = '전송 대기';
+      meta.appendChild(flag);
+    }
 
     var text = document.createElement('p');
     text.className = 'msg-text';
@@ -1798,16 +1948,402 @@
     renderMembers();
   }
 
-  function sendMessage(text) {
+  function sendMessage(text, author) {
     var body = String(text || '').trim();
     if (!body) { return null; }
-    var msg = { id: uid(), author: '지연', text: body.slice(0, 1000), ts: Date.now() };
+    var who = AUTHORS.indexOf(author) >= 0 ? author : '지연';
+    var msg = {
+      id: uid(),
+      author: who,
+      to: detectTo(body),
+      text: body.slice(0, 1000),
+      ts: Date.now(),
+      pending: true
+    };
     state.messages.push(msg);
     if (state.messages.length > 300) { state.messages = state.messages.slice(-300); }
     saveLocal();
-    netWrite('messages/' + msg.id, msg);
+    netWrite('messages/' + msg.id, publicMessage(msg));
     renderAll();
+    renderChatNote();
+    if (ghToken) {
+      pushChatToGitHub(msg, false);
+    } else {
+      toast('이 기기에 저장했어요 · GitHub 토큰을 연결하면 @버터에게 바로 전달돼요');
+    }
     return msg;
+  }
+
+  /* ── 비서실 채팅 · GitHub 공유 (chat.json) ── */
+  var GH_REPO = { owner: 'irudaon', repo: 'pickle-hq', path: 'chat.json', live: 'gh-pages', mirror: 'main' };
+
+  function publicMessage(m) {
+    return { id: String(m.id), author: m.author, to: m.to || '전체', text: m.text, ts: m.ts };
+  }
+
+  function detectTo(text) {
+    var s = String(text || '');
+    if (/@버터/.test(s)) { return '버터'; }
+    if (/@후추/.test(s)) { return '후추'; }
+    return '전체';
+  }
+
+  function isoNow() {
+    var d = new Date();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var off = -d.getTimezoneOffset();
+    var sign = off >= 0 ? '+' : '-';
+    var abs = Math.abs(off);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' +
+      pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()) +
+      sign + pad(Math.floor(abs / 60)) + ':' + pad(abs % 60);
+  }
+
+  function fmtDateTime(ts) {
+    var d = new Date(ts);
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function b64enc(str) {
+    var bin = '';
+    if (typeof TextEncoder === 'function') {
+      var bytes = new TextEncoder().encode(str);
+      for (var i = 0; i < bytes.length; i++) { bin += String.fromCharCode(bytes[i]); }
+    } else {
+      bin = unescape(encodeURIComponent(str));
+    }
+    return btoa(bin);
+  }
+
+  function b64dec(b64) {
+    var bin = atob(String(b64 || '').replace(/\s+/g, ''));
+    if (typeof TextDecoder === 'function') {
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
+      return new TextDecoder('utf-8').decode(bytes);
+    }
+    return decodeURIComponent(escape(bin));
+  }
+
+  function ghUrl(path) {
+    return 'https://api.github.com/repos/' + GH_REPO.owner + '/' + GH_REPO.repo + path;
+  }
+
+  function ghHeaders() {
+    return {
+      'Authorization': 'Bearer ' + ghToken,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+
+  function ghStatusError(status, what) {
+    if (status === 401) { return new Error('토큰이 올바르지 않아요 (401)'); }
+    if (status === 403) { return new Error('권한이 부족하거나 요청 한도를 넘었어요 (403)'); }
+    if (status === 404) { return new Error('저장소나 파일을 찾지 못했어요 (404) · 토큰의 Repository access를 확인해 주세요'); }
+    return new Error((what || 'GitHub') + ' ' + status);
+  }
+
+  function normalizeChatDoc(raw) {
+    var out = { schema_version: 1, updated_at: '', messages: [] };
+    if (!raw || typeof raw !== 'object') { return out; }
+    if (typeof raw.schema_version === 'number') { out.schema_version = raw.schema_version; }
+    if (typeof raw.updated_at === 'string') { out.updated_at = raw.updated_at; }
+    var list = Array.isArray(raw.messages) ? raw.messages : [];
+    list.forEach(function (m, i) {
+      if (!m || typeof m.text !== 'string' || !m.text) { return; }
+      out.messages.push(publicMessage(normalizeMsg(m, m.id || ('m' + i))));
+    });
+    out.messages.sort(function (a, b) { return (a.ts - b.ts) || String(a.id).localeCompare(String(b.id)); });
+    return out;
+  }
+
+  function upsertMessage(doc, msg) {
+    var pub = publicMessage(msg);
+    var found = false;
+    doc.messages = (doc.messages || []).map(function (m) {
+      if (String(m.id) === pub.id) { found = true; return pub; }
+      return m;
+    });
+    if (!found) { doc.messages.push(pub); }
+    doc.messages.sort(function (a, b) { return (a.ts - b.ts) || String(a.id).localeCompare(String(b.id)); });
+    if (doc.messages.length > 500) { doc.messages = doc.messages.slice(-500); }
+    return doc;
+  }
+
+  function mergeRemoteMessages(list) {
+    var map = {}, added = 0;
+    state.messages.forEach(function (m) { map[m.id] = m; });
+    (list || []).forEach(function (raw) {
+      if (!raw || typeof raw.text !== 'string' || !raw.text) { return; }
+      var m = publicMessage(normalizeMsg(raw, raw.id || ('r' + raw.ts)));
+      if (!map[m.id]) { map[m.id] = m; added++; }
+      else if (!map[m.id].pending) { map[m.id] = m; }
+    });
+    var all = Object.keys(map).map(function (k) { return map[k]; });
+    all.sort(function (a, b) { return (a.ts - b.ts) || String(a.id).localeCompare(String(b.id)); });
+    state.messages = all.slice(-300);
+    return added;
+  }
+
+  function applyChatDoc(doc, rerender) {
+    var clean = normalizeChatDoc(doc);
+    var added = mergeRemoteMessages(clean.messages);
+    if (clean.updated_at) { chatReadAt = clean.updated_at; }
+    saveLocal();
+    if (rerender !== false) { renderAll(); renderChatNote(); }
+    return added;
+  }
+
+  function setChatSync(mode) {
+    var el = $('#chatSync');
+    var label = $('#chatSyncText');
+    if (!el || !label) { return; }
+    chatSyncMode = mode;
+    el.dataset.mode = mode;
+    var text;
+    if (mode === 'reading') { text = 'GitHub 확인 중…'; }
+    else if (mode === 'err') { text = 'GitHub 연결 안 됨 · 기기에 저장'; }
+    else if (mode === 'write' && ghToken) { text = 'GitHub 쓰기 연결됨'; }
+    else { text = 'GitHub 읽기 연결됨'; }
+    label.textContent = text;
+    el.title = ghToken
+      ? 'chat.json을 읽고 씁니다 · 마지막 확인 ' + (chatReadAt ? sharedTime(chatReadAt) : '—')
+      : 'chat.json을 읽습니다 · GitHub 토큰을 연결하면 보내기도 켜집니다';
+  }
+
+  function loadChatRemote(manual) {
+    if (chatLoading) { return Promise.resolve(); }
+    chatLoading = true;
+    if (manual) { setChatSync('reading'); }
+    return fetch('./chat.json?t=' + Date.now(), { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      return res.json();
+    }).then(function (doc) {
+      var added = applyChatDoc(doc, true);
+      setChatSync(ghToken ? 'write' : 'read');
+      if (manual) {
+        toast(added ? added + '개 새 메시지를 불러왔어요' : 'GitHub 대화방을 확인했어요 · 새 메시지 없음');
+      }
+    }).catch(function (err) {
+      setChatSync('err');
+      if (manual) { toast('chat.json을 불러오지 못했어요 · ' + err.message); }
+      console.warn('[pickle-hq] chat.json 불러오기 실패:', err.message);
+    }).then(function () { chatLoading = false; });
+  }
+
+  function ghReadFile(branch) {
+    return fetch(ghUrl('/contents/' + GH_REPO.path + '?ref=' + encodeURIComponent(branch)), {
+      headers: ghHeaders(), cache: 'no-store'
+    }).then(function (res) {
+      if (res.status === 404) { return { doc: null, sha: null }; }
+      if (!res.ok) { throw ghStatusError(res.status, 'GitHub 읽기'); }
+      return res.json().then(function (j) {
+        var doc = null;
+        try { doc = JSON.parse(b64dec(j.content || '')); } catch (e) { doc = null; }
+        return { doc: doc, sha: j.sha || null };
+      });
+    });
+  }
+
+  function ghWriteFile(branch, doc, sha, message) {
+    var body = { message: message, content: b64enc(JSON.stringify(doc, null, 2) + '\n'), branch: branch };
+    if (sha) { body.sha = sha; }
+    return fetch(ghUrl('/contents/' + GH_REPO.path), {
+      method: 'PUT', headers: ghHeaders(), body: JSON.stringify(body)
+    }).then(function (res) {
+      if (res.ok) { return res.json(); }
+      if (res.status === 409 || res.status === 422) {
+        var conflict = new Error('conflict');
+        conflict.code = 'conflict';
+        throw conflict;
+      }
+      throw ghStatusError(res.status, 'GitHub 쓰기');
+    });
+  }
+
+  function ghCommit(branch, msg) {
+    var note = '채팅: ' + msg.author + ' → ' + (msg.to || '전체') + ' · ' + fmtDateTime(msg.ts);
+    return ghReadFile(branch).then(function (cur) {
+      var doc = normalizeChatDoc(cur.doc);
+      upsertMessage(doc, msg);
+      doc.updated_at = isoNow();
+      return ghWriteFile(branch, doc, cur.sha, note).then(function () {
+        return { doc: doc };
+      }).catch(function (err) {
+        if (err.code !== 'conflict') { throw err; }
+        return ghReadFile(branch).then(function (again) {
+          var fresh = normalizeChatDoc(again.doc);
+          upsertMessage(fresh, msg);
+          fresh.updated_at = isoNow();
+          return ghWriteFile(branch, fresh, again.sha, note).then(function () {
+            return { doc: fresh };
+          });
+        });
+      });
+    });
+  }
+
+  function markSynced(id) {
+    state.messages.forEach(function (m) { if (m.id === id) { m.pending = false; } });
+  }
+
+  function pendingMessages() {
+    return state.messages.filter(function (m) { return m.pending; });
+  }
+
+  function pushChatToGitHub(msg, silent) {
+    if (!ghToken) { return Promise.resolve({ ok: false, reason: 'no-token' }); }
+    if (!silent) { setChatSync('reading'); }
+    return ghCommit(GH_REPO.live, msg).then(function (live) {
+      applyChatDoc(live.doc, true);
+      return ghCommit(GH_REPO.mirror, msg).then(function () {
+        return { ok: true, mirror: true, doc: live.doc };
+      }).catch(function (mainErr) {
+        console.warn('[pickle-hq] main 브랜치 반영 실패:', mainErr.message);
+        return { ok: true, mirror: false, doc: live.doc, mirrorError: mainErr.message };
+      });
+    }).then(function (res) {
+      markSynced(msg.id);
+      saveLocal();
+      renderAll();
+      renderChatNote();
+      setChatSync('write');
+      if (!silent) {
+        if (res.mirror) {
+          toast('GitHub에 전송했어요 · ' + (msg.to === '전체' ? '후추·버터' : '@' + msg.to) + '에게 전달');
+        } else {
+          toast('GitHub에 전송했어요 · 저장소(main) 반영은 다음 전송 때 다시 시도할게요');
+        }
+      }
+      return res;
+    }).catch(function (err) {
+      setChatSync('err');
+      renderChatNote();
+      if (!silent) { toast('GitHub 전송 실패 · ' + err.message + ' (이 기기에는 저장했어요)'); }
+      return { ok: false, error: err.message };
+    });
+  }
+
+  function retryPendingChat() {
+    var list = pendingMessages();
+    if (!list.length || !ghToken) { return; }
+    var chain = Promise.resolve();
+    list.forEach(function (m) {
+      chain = chain.then(function () { return pushChatToGitHub(m, true); });
+    });
+    chain.then(function () {
+      var left = pendingMessages().length;
+      toast(left ? '아직 ' + left + '개가 전송 대기 중이에요' : '대기하던 메시지를 모두 보냈어요');
+      renderChatNote();
+    });
+  }
+
+  function verifyGhToken() {
+    if (!ghToken) { return Promise.reject(new Error('토큰을 먼저 붙여넣어 주세요')); }
+    return fetch(ghUrl(''), { headers: ghHeaders(), cache: 'no-store' }).then(function (res) {
+      if (!res.ok) { throw ghStatusError(res.status, 'GitHub'); }
+      return res.json();
+    }).then(function (repo) {
+      ghRepoInfo = { full: repo.full_name, push: !!(repo.permissions && repo.permissions.push) };
+      return ghReadFile(GH_REPO.live).then(function (file) {
+        return { ok: true, hasDoc: !!file.doc, doc: file.doc };
+      });
+    });
+  }
+
+  function saveGhToken(raw) {
+    var token = String(raw || '').trim().replace(/^Bearer\s+/i, '');
+    if (!token) { return Promise.resolve({ ok: false, message: '토큰을 붙여넣어 주세요.' }); }
+    ghToken = token;
+    return verifyGhToken().then(function (res) {
+      try { localStorage.setItem(LS_GH, ghToken); } catch (e) {}
+      if (res.doc) { applyChatDoc(res.doc, true); }
+      setChatSync('write');
+      renderChatNote();
+      var msg = res.hasDoc
+        ? '토큰 확인 완료 · 이제 보내면 GitHub에 바로 써요.'
+        : '토큰은 확인됐어요 · chat.json은 첫 전송 때 만들어요.';
+      if (ghRepoInfo && !ghRepoInfo.push) {
+        msg += ' 저장소 권한이 읽기 전용으로 보여요 — Contents: Read and write를 확인해 주세요.';
+      }
+      return { ok: true, message: msg };
+    }).catch(function (err) {
+      ghToken = '';
+      try { localStorage.removeItem(LS_GH); } catch (e) {}
+      setChatSync('read');
+      return { ok: false, message: '연결하지 못했어요 · ' + err.message };
+    });
+  }
+
+  function renderChatNote() {
+    var note = $('#chatGhNote');
+    var connectText = $('#ghConnectText');
+    var connectBtn = $('#ghConnectBtn');
+    if (connectText) { connectText.textContent = ghToken ? 'GitHub 연결됨' : 'GitHub 연결'; }
+    if (connectBtn) { connectBtn.dataset.state = ghToken ? 'on' : 'off'; }
+    if (!note) { return; }
+    note.textContent = '';
+    if (ghToken) {
+      note.dataset.tone = 'ok';
+      note.appendChild(document.createTextNode('GitHub 대화방에 함께 저장돼요 · '));
+      var stamp = document.createElement('b');
+      stamp.textContent = chatReadAt ? sharedTime(chatReadAt) + ' 동기화' : '동기화 대기';
+      note.appendChild(stamp);
+      var pend = pendingMessages();
+      if (pend.length) {
+        note.appendChild(document.createTextNode(' · 전송 대기 ' + pend.length + '개 '));
+        var retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = '다시 보내기';
+        retry.addEventListener('click', retryPendingChat);
+        note.appendChild(retry);
+      }
+    } else {
+      note.dataset.tone = '';
+      note.appendChild(document.createTextNode('지금은 이 브라우저에만 저장돼요. '));
+      var connect = document.createElement('button');
+      connect.type = 'button';
+      connect.textContent = 'GitHub 토큰을 연결';
+      connect.addEventListener('click', openGhModal);
+      note.appendChild(connect);
+      note.appendChild(document.createTextNode('하면 @버터에게 바로 전달돼요.'));
+    }
+  }
+
+  function updateToPreview() {
+    var el = $('#chatToText');
+    if (!el) { return; }
+    var input = $('#chatInput');
+    var to = detectTo(input ? input.value : '');
+    el.textContent = '받는 사람 ';
+    var b = document.createElement('b');
+    b.textContent = to;
+    el.appendChild(b);
+  }
+
+  function openGhModal() {
+    var modal = $('#ghModal');
+    if (!modal) { return; }
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    var input = $('#ghTokenInput');
+    input.value = '';
+    input.placeholder = ghToken ? '저장된 토큰이 있어요 · 바꿀 때만 새로 붙여넣기' : 'github_pat_… 또는 ghp_…';
+    var out = $('#ghStatus');
+    out.textContent = ghToken
+      ? '이 브라우저에 GitHub 토큰이 저장돼 있어요. 새 토큰으로 바꾸려면 붙여넣고 저장을 눌러 주세요.'
+      : '아직 토큰이 없어요 · 채팅은 이 브라우저에만 저장됩니다.';
+    out.dataset.tone = ghToken ? 'ok' : '';
+    $('#ghDisconnect').hidden = !ghToken;
+    setTimeout(function () { input.focus(); }, 60);
+  }
+
+  function closeGhModal() {
+    $('#ghModal').hidden = true;
+    if ($('#partModal').hidden && $('#settingsModal').hidden) { document.body.classList.remove('modal-open'); }
   }
 
   /* ── 파트 모달 ─────────────────────────── */
@@ -2082,7 +2618,7 @@
     $('#noteButter').addEventListener('blur', function (ev) { clearTimeout(noteTimers.butter); setNote('butter', ev.target.value); });
 
     var input = $('#chatInput');
-    input.addEventListener('input', function () { autosize(input); });
+    input.addEventListener('input', function () { autosize(input); updateToPreview(); });
     input.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' && !ev.shiftKey) {
         ev.preventDefault();
@@ -2090,6 +2626,75 @@
       }
     });
     $('#sendBtn').addEventListener('click', submitMessage);
+
+    var authorSel = $('#chatAuthor');
+    if (authorSel) {
+      authorSel.addEventListener('change', function () {
+        try { localStorage.setItem(LS_AUTHOR, authorSel.value); } catch (e) {}
+      });
+    }
+
+    $('#chatRefreshBtn').addEventListener('click', function () { loadChatRemote(true); });
+    $('#ghConnectBtn').addEventListener('click', openGhModal);
+
+    var ghInput = $('#ghTokenInput');
+    $('#ghSaveBtn').addEventListener('click', function () {
+      var out = $('#ghStatus');
+      out.textContent = '확인 중…';
+      out.dataset.tone = '';
+      saveGhToken(ghInput.value).then(function (res) {
+        out.textContent = res.message;
+        out.dataset.tone = res.ok ? 'ok' : 'err';
+        if (res.ok) {
+          ghInput.value = '';
+          $('#ghDisconnect').hidden = false;
+          toast('GitHub 연결 완료 · @버터에게 바로 전달돼요');
+          setTimeout(closeGhModal, 1300);
+        }
+      });
+    });
+
+    $('#ghTestBtn').addEventListener('click', function () {
+      var out = $('#ghStatus');
+      var typed = String(ghInput.value || '').trim().replace(/^Bearer\s+/i, '');
+      var candidate = typed || ghToken;
+      if (!candidate) {
+        out.textContent = '토큰을 붙여넣어 주세요.';
+        out.dataset.tone = 'err';
+        return;
+      }
+      var saved = ghToken;
+      ghToken = candidate;
+      out.textContent = '확인 중…';
+      out.dataset.tone = '';
+      verifyGhToken().then(function (res) {
+        out.textContent = res.hasDoc
+          ? '연결할 수 있어요 · 저장하고 연결을 눌러 주세요.'
+          : '토큰은 유효해요 · chat.json은 첫 전송 때 만들어져요.';
+        out.dataset.tone = 'ok';
+      }).catch(function (err) {
+        out.textContent = '연결 실패 · ' + err.message;
+        out.dataset.tone = 'err';
+      }).then(function () { ghToken = saved; });
+    });
+
+    $('#ghDisconnect').addEventListener('click', function () {
+      ghToken = '';
+      ghRepoInfo = null;
+      try { localStorage.removeItem(LS_GH); } catch (e) {}
+      setChatSync('read');
+      renderChatNote();
+      renderAll();
+      var out = $('#ghStatus');
+      out.textContent = '연결을 해제했어요 · 이제 이 브라우저에만 저장합니다.';
+      out.dataset.tone = 'ok';
+      $('#ghDisconnect').hidden = true;
+      toast('GitHub 연결을 해제했어요.');
+    });
+
+    $$('[data-gh-close]').forEach(function (el) {
+      el.addEventListener('click', closeGhModal);
+    });
 
     $$('.mention-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { insertMention(btn.dataset.mention); });
@@ -2182,6 +2787,7 @@
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') { return; }
       if (!$('#partModal').hidden) { closePart(); return; }
+      if (!$('#ghModal').hidden) { closeGhModal(); return; }
       if (!$('#settingsModal').hidden) { closeSettings(); }
     });
 
@@ -2189,6 +2795,7 @@
       if (document.hidden) { return; }
       if (dbUrl) { pullRemote(); }
       loadSharedBoard(false);
+      loadChatRemote(false);
     });
 
     window.addEventListener('resize', function () { setSync(syncMode); });
@@ -2211,10 +2818,12 @@
 
   function submitMessage() {
     var input = $('#chatInput');
-    var msg = sendMessage(input.value);
+    var authorSel = $('#chatAuthor');
+    var msg = sendMessage(input.value, authorSel ? authorSel.value : '지연');
     if (msg) {
       input.value = '';
       autosize(input);
+      updateToPreview();
       var list = $('#chatList');
       list.scrollTop = list.scrollHeight;
     }
@@ -2310,15 +2919,25 @@
     state = loadLocal();
     try { dbUrl = localStorage.getItem(LS_DB) || ''; } catch (e) { dbUrl = ''; }
     if (dbUrl && !isValidDbUrl(dbUrl)) { dbUrl = ''; }
+    try { ghToken = localStorage.getItem(LS_GH) || ''; } catch (e) { ghToken = ''; }
 
     try {
       var saved = localStorage.getItem(LS_MOTION);
       if (saved === '0') { motionOn = false; }
     } catch (e) {}
 
+    try {
+      var savedAuthor = localStorage.getItem(LS_AUTHOR);
+      if (savedAuthor && AUTHORS.indexOf(savedAuthor) >= 0 && $('#chatAuthor')) {
+        $('#chatAuthor').value = savedAuthor;
+      }
+    } catch (e) {}
+
     renderDates();
     renderAll();
     applyMotion();
+    renderChatNote();
+    updateToPreview();
     bind();
 
     if (dbUrl) {
@@ -2330,9 +2949,13 @@
 
     setInterval(renderDates, 30000);
     loadSharedBoard(false);
+    loadChatRemote(false);
     setInterval(function () {
       if (!document.hidden) { loadSharedBoard(false); }
     }, 60000);
+    setInterval(function () {
+      if (!document.hidden) { loadChatRemote(false); }
+    }, 45000);
 
     window.PickleHQ = {
       getState: function () { return JSON.parse(JSON.stringify(state)); },
@@ -2341,6 +2964,9 @@
       setStatus: setStatus,
       openPart: openPart,
       loadSharedBoard: function () { loadSharedBoard(true); },
+      loadChat: function () { return loadChatRemote(true); },
+      chatMode: function () { return ghToken ? 'write' : 'read'; },
+      chatSync: function () { return { mode: chatSyncMode, readAt: chatReadAt, pending: pendingMessages().length }; },
       mode: function () { return dbUrl ? 'firebase' : 'local'; }
     };
     window.__HQ_OK__ = true;
