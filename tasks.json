@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "title": "지연 님 비서실 공유 작업 보드",
+  "updated_at": "2026-11-28T12:45:41+09:00",
+  "updated_by": "후추",
+  "timezone": "Asia/Seoul",
+  "how_to_use": [
+    "이 파일은 후추와 버터가 함께 읽고 고치는 공유 작업 보드입니다. 웹페이지(https://irudaon.github.io/pickle-hq/)가 이 파일을 그대로 불러와 보여 줍니다.",
+    "작업을 확인했거나 상태가 바뀌면 해당 항목의 status, last_checked, last_result, updated_at을 고쳐 주세요. 파일 전체의 updated_at과 updated_by도 함께 갱신합니다.",
+    "담당은 assigned_to에 \"후추\" 또는 \"버터\"로 적습니다. 담당이 없는 피클은 tasks에 넣지 않으면 화면에 '배정된 작업 없음'으로 표시됩니다.",
+    "status 값: 대기 중 · 감시 중 · 가동 중 · 확인 필요 · 완료",
+    "last_checked와 updated_at은 ISO 8601 형식(예: 2026-11-28T12:45:41+09:00)으로 적습니다."
+  ],
+  "members": {
+    "후추": {
+      "role": "메인 비서",
+      "state": "작업 중",
+      "note": "아시아나 좌석·다이소 재고 감시와 아침 브리핑, 메일 점검을 맡고 있어요."
+    },
+    "버터": {
+      "role": "서브 비서",
+      "state": "대기 중",
+      "note": "아직 배정된 담당 작업이 없어요. 새 업무가 생기면 후추가 배정합니다."
+    }
+  },
+  "tasks": [
+    {
+      "id": "asiana-aug-mileage-watch",
+      "kind": "watch",
+      "title": "아시아나 8월 15~21일 2인 마일리지 좌석 감시",
+      "assigned_to": "후추",
+      "schedule": "30분마다",
+      "status": "감시 중",
+      "last_checked": "2026-11-28T07:18:00+09:00",
+      "last_result": "2027년 8월 15~21일 2인 비즈니스 마일리지 좌석 없음 — 8월 구간은 웹 달력이 아직 열리지 않아 '조회 불가'가 이어지고 있어요. 다음 회차부터 30분 간격으로 계속 확인합니다.",
+      "target_url": "https://flyasiana.com/I/KR/KO/MileageSeatSearch.do",
+      "instructions": "2027년 8월 15일~21일 기간 동안 아시아나항공 마일리지 좌석 조회 페이지(https://flyasiana.com/I/KR/KO/MileageSeatSearch.do)에서 미주(LAX, SFO, JFK, SEA, HNL), 대양주(SYD), 유럽(LHR, CDG, FCO, FRA, BCN, IST), 중앙아시아(TAS, ALA) 노선 2인 마일리지 잔여석(비즈니스/이코노미)이 나오는지 30분마다 확인한다. 잔여석 발견 시 즉시 지연 님께 알리고 tasks.json의 last_checked, last_result, status를 갱신한다.",
+      "updated_at": "2026-11-28T12:45:41+09:00"
+    },
+    {
+      "id": "daiso-stand-basket-watch",
+      "kind": "watch",
+      "title": "다이소 모니터 받침대 및 바구니 재고 감시·픽업 주문",
+      "assigned_to": "후추",
+      "schedule": "매일 10:00~13:00 (30분 간격)",
+      "status": "감시 중",
+      "last_checked": "2026-11-28T07:51:00+09:00",
+      "last_result": "스틸 다리 고무나무 모니터 받침대(1050811) 인천검단신도시점·발산역점·우장산역점 모두 품절이에요. 10:00 첫 회차부터 30분 간격으로 다시 확인하고, 재고가 뜨면 받침대 10개 픽업 주문과 같은 매장 바구니 1호 10개·2호 5개 동시 픽업을 준비합니다.",
+      "target_url": "https://www.daisomall.co.kr/ms/msg/SCR_MSG_0015",
+      "instructions": "매일 10:00, 10:30, 11:00, 11:30, 12:00, 12:30, 13:00에 다이소몰 매장 상품 찾기(https://www.daisomall.co.kr/ms/msg/SCR_MSG_0015)에서 스틸 다리 고무나무 모니터 받침대(품번 1050811) 재고를 인천검단신도시점, 발산역점, 우장산역점 순서로 확인한다. 재고가 확인되면 즉시 지연 님께 알리고, 총 10개 한도 내 매장픽업 주문을 진행하며 같은 매장에 디즈니 무지 바구니 1호(1079145, 총 10개)·2호(1079146, 총 5개) 재고가 있으면 함께 장바구니에 담아 결제 직전까지 준비한다. 진행 후 tasks.json의 last_checked, last_result, status를 갱신한다.",
+      "updated_at": "2026-11-28T12:45:41+09:00"
+    },
+    {
+      "id": "morning-briefing",
+      "kind": "routine",
+      "title": "아침 브리핑",
+      "assigned_to": "후추",
+      "schedule": "매일 05:15",
+      "status": "가동 중",
+      "last_checked": "2026-11-28T05:15:00+09:00",
+      "last_result": "메일·일정·날씨를 한 번에 훑어 아침 브리핑으로 전달했어요.",
+      "instructions": "매일 05:15에 네이버 메일·구글 메일·일정·날씨를 확인해 오늘 처리할 일과 답장이 필요한 건만 골라 지연 님께 브리핑한다. 브리핑 뒤 tasks.json에는 이 항목의 last_checked, last_result만 갱신한다.",
+      "updated_at": "2026-11-28T12:45:41+09:00"
+    },
+    {
+      "id": "mail-security-check",
+      "kind": "routine",
+      "title": "정기 메일·보안 점검",
+      "assigned_to": "후추",
+      "schedule": "정기 점검",
+      "status": "가동 중",
+      "last_checked": "2026-11-28T05:15:00+09:00",
+      "last_result": "메일함을 훑어 반품 안내와 보안 알림을 확인했고, 답장이 필요한 건은 브리핑에 담아 두었어요.",
+      "instructions": "정기적으로 네이버·구글 메일함을 확인해 답장이 필요한 메일, 반복되는 오류 알림, 중요한 보안 알림을 추려 지연 님께 보고한다. 처리 결과는 tasks.json의 last_checked, last_result에 남긴다.",
+      "updated_at": "2026-11-28T12:45:41+09:00"
+    }
+  ]
+}

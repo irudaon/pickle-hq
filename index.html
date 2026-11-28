@@ -498,6 +498,88 @@
     padding:18px 16px 26px;max-width:760px;margin:0 auto;
   }
 
+  /* ── 공유 작업 보드 (GitHub 연동) ────────── */
+  .shared{max-width:1180px;margin:0 auto;padding:18px 28px 0}
+  .shared-card{padding:22px 24px 18px}
+  .shared-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+  .shared-head>div:first-child{min-width:0;flex:1 1 320px}
+  .shared-head .headline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .gh-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:4px 9px;border-radius:999px;
+    background:#EFEAE1;border:1px solid #E1D8C9;color:var(--ink-2);
+    font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  }
+  .gh-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--wood);flex:0 0 6px}
+  .shared-head .lede code{font-size:10px}
+  .shared-head .lede b{color:var(--ink-2);font-weight:800}
+  .shared-actions{margin-left:auto;display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding-top:2px}
+  .shared-actions .btn{height:32px;border-radius:10px;font-size:11.5px}
+  .shared-actions .btn .ico{width:14px;height:14px}
+  .sdot{width:7px;height:7px;border-radius:50%;background:var(--butter);flex:0 0 7px}
+  .chip[data-tone="live"] .sdot{background:#4CAF7D}
+  .chip[data-tone="wait"] .sdot{background:var(--butter);animation:pulse 1.4s infinite}
+  .chip[data-tone="err"]{background:#FEF5F3;border-color:#F3D3CD;color:#B4544A}
+  .chip[data-tone="err"] .sdot{background:#D9695A}
+
+  .shared-groups{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .shared-loading{
+    grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted);
+    padding:22px 10px;border:1px dashed var(--line);border-radius:16px;background:#FFFCF6;
+  }
+  .person{
+    min-width:0;padding:14px;border-radius:20px;
+    border:1px solid var(--line-soft);
+    background:linear-gradient(180deg,#FFFDF9,#FFFBF2);
+    position:relative;overflow:hidden;
+  }
+  .person::before{content:"";position:absolute;inset:0 auto 0 0;width:4px}
+  .person--huchu::before{background:linear-gradient(180deg,#7EC8E3,#B7E3F2)}
+  .person--butter::before{background:linear-gradient(180deg,#F7D060,#FBE9A9)}
+  .person--other::before{background:#E2D5C4}
+  .person-head{display:flex;align-items:center;gap:9px;padding-bottom:11px;border-bottom:1px dashed var(--line);margin-bottom:11px}
+  .person-head .glyph{width:32px;height:32px;flex:0 0 32px;border-radius:11px;font-size:15px}
+  .person-name{font-size:13.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .person-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .person-count{
+    margin-left:auto;font-size:10.5px;font-weight:800;color:var(--tag-ink);
+    background:var(--tag);border:1px solid var(--tag-line);padding:3px 8px;border-radius:999px;white-space:nowrap;
+  }
+  .person-note{font-size:11px;line-height:1.55;color:var(--muted);margin:-1px 0 10px;word-break:keep-all}
+
+  .job{border:1px solid var(--line-soft);border-radius:16px;background:#FFFDF9;padding:12px 13px}
+  .job+.job{margin-top:9px}
+  .job-top{display:flex;align-items:flex-start;gap:8px}
+  .job-title{font-size:13px;font-weight:800;line-height:1.4;letter-spacing:-.02em;word-break:keep-all;flex:1;min-width:0;margin:0}
+  .glyph--other{background:#F1EBE1;color:#8C7B6A}
+  .st-pill{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap;flex:0 0 auto;margin-top:1px}
+  .st-pill[data-status="감시 중"],.st-pill[data-status="가동 중"]{background:var(--green-bg);color:var(--green)}
+  .st-pill[data-status="대기 중"]{background:var(--sky-soft);color:#2E7A96}
+  .st-pill[data-status="확인 필요"]{background:var(--amber-bg);color:var(--amber)}
+  .st-pill[data-status="완료"]{background:#F1EBE1;color:#8C7B6A}
+  .job-meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin-top:7px;font-size:10.8px;line-height:1.5;color:var(--muted)}
+  .job-meta b{color:var(--ink-2);font-weight:800;font-variant-numeric:tabular-nums}
+  .job-meta .dot{color:#D8C8B4;font-size:8px}
+  .job-result{margin-top:8px;padding:9px 11px;border-radius:11px;background:#FBF6EC;border:1px solid var(--line-soft);font-size:11.8px;line-height:1.6;color:var(--ink-2);word-break:keep-all;overflow-wrap:anywhere}
+  .job-result .lbl{display:block;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#A18E7C;margin-bottom:3px}
+  .job-more{margin-top:8px}
+  .job-more>summary{font-size:10.5px;font-weight:800;color:var(--wood);cursor:pointer;list-style:none}
+  .job-more>summary::-webkit-details-marker{display:none}
+  .job-more>summary::before{content:"▸ ";color:#C2AC92}
+  .job-more[open]>summary::before{content:"▾ "}
+  .job-more p{margin-top:6px;font-size:11px;line-height:1.6;color:var(--muted);background:#FCF8F0;border-radius:9px;padding:8px 10px;word-break:keep-all;overflow-wrap:anywhere}
+  .person-empty{
+    font-size:11.5px;line-height:1.6;color:var(--muted);text-align:center;
+    padding:16px 10px;border:1px dashed var(--line);border-radius:14px;background:#FFFCF6;word-break:keep-all;
+  }
+  .person-empty strong{color:var(--ink-2)}
+
+  .shared-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:10.8px;color:var(--muted)}
+  .shared-foot a{color:var(--wood);font-weight:800;text-decoration:none}
+  .shared-foot a:hover{text-decoration:underline}
+  .shared-foot .sep{color:#D8C8B4}
+  .shared-foot .spacer{margin-left:auto}
+
   /* ── 모달 공통 ──────────────────────────── */
   .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
   .modal-backdrop{
@@ -603,11 +685,14 @@
   @media (max-width:1080px){
     .grid{grid-template-columns:1fr;max-width:720px;gap:16px}
     .work-grid{grid-template-columns:1fr}
+    .shared{max-width:720px}
+    .shared-groups{grid-template-columns:1fr}
   }
   @media (max-width:720px){
     .top{padding:14px 16px 10px}
     .grid{padding:0 16px}
     .work{padding:22px 16px 0}
+    .shared{padding:16px 16px 0}
     .acc{margin:16px 16px 0}
     .card{padding:20px;border-radius:22px}
     .panel{padding:16px}
@@ -640,6 +725,17 @@
     .routine p{font-size:11px;line-height:1.5}
     .runlog{padding:11px 12px;border-radius:14px}
     .runlog li{font-size:11px}
+    .shared-card{padding:16px;border-radius:20px}
+    .shared-head .headline{margin-top:12px;font-size:19.5px;gap:6px}
+    .shared-actions{width:100%;margin-left:0;justify-content:space-between}
+    .shared-groups{gap:10px;margin-top:14px}
+    .person{padding:12px;border-radius:16px}
+    .job{padding:11px 12px}
+    .job-title{font-size:12.5px}
+    .job-result{font-size:11.3px}
+    .shared-foot{font-size:10.3px;gap:6px}
+    .shared-foot .spacer{display:none}
+    .job-meta .dot{display:none}
     .runlog .what{white-space:normal}
     .sched-foot{font-size:10.5px}
     .sched-foot .sep{display:none}
@@ -679,6 +775,7 @@
     <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M4.5 12 20 5l-4 15-4.2-5.4L4.5 12Z"/><path d="M11.8 14.6 20 5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 1-2.3-5.7"/><path d="M20 4.5V11h-6.5"/></symbol>
   </defs>
 </svg>
 
@@ -726,7 +823,7 @@
 
     <p class="hq-foot">
       <span class="live"><i aria-hidden="true"></i>진행 <b id="hqOpen">0</b>건 · 완료 <b id="hqDone">0</b>건</span>
-      <a class="hq-link" href="#tasksTitle">작업 보드 열기 ↓</a>
+      <a class="hq-link" href="#sharedBoard">공유 작업 보드 열기 ↓</a>
     </p>
   </section>
 
@@ -741,25 +838,25 @@
         <span class="ico" aria-hidden="true">☀️</span>
         <h3>아침 종합 브리핑</h3>
         <span class="time-pill">매일 05:15</span>
-        <p>네이버 메일·일정·날씨까지 한 번에 스캔해 보고해요.</p>
+        <p>후추가 네이버 메일·일정·날씨까지 한 번에 스캔해 보고해요.</p>
       </li>
       <li class="routine">
         <span class="ico" aria-hidden="true">✈️</span>
         <h3>아시아나 8월 좌석 감시</h3>
         <span class="time-pill">30분 간격</span>
-        <p>2027년 8월 15~21일 비즈니스 2인 마일리지 좌석을 감시해요.</p>
+        <p>후추가 2027년 8월 15~21일 비즈니스 2인 마일리지 좌석을 감시해요.</p>
       </li>
       <li class="routine">
         <span class="ico" aria-hidden="true">🖥️</span>
         <h3>다이소 받침대·바구니 감시</h3>
         <span class="time-pill">10:00~13:00</span>
-        <p>검단·발산·우장산점 재고 뜨면 바로 픽업 주문을 준비해요.</p>
+        <p>후추가 검단·발산·우장산점 재고를 보고, 뜨면 픽업 주문을 준비해요.</p>
       </li>
       <li class="routine">
         <span class="ico" aria-hidden="true">📧</span>
         <h3>정기 메일·보안 점검</h3>
         <span class="time-pill">정기 점검</span>
-        <p>결제선생 답장·이루다카드 오류·중요 보안 알림을 챙겨요.</p>
+        <p>후추가 답장이 필요한 메일과 중요 보안 알림을 챙겨요.</p>
       </li>
     </ul>
 
@@ -779,6 +876,37 @@
     </p>
   </section>
 </main>
+
+<!-- ══ 공유 작업 보드 (GitHub 연동) ══ -->
+<section class="shared" id="sharedBoard" aria-labelledby="sharedTitle">
+  <div class="card shared-card">
+    <div class="shared-head">
+      <div>
+        <p class="tag">🐙 공유 작업 보드 · GitHub</p>
+        <h2 class="headline" id="sharedTitle">비서실 공유 작업 보드 <span class="gh-badge">GitHub 연동</span></h2>
+        <p class="lede">후추와 버터가 <code>tasks.json</code> 하나를 함께 읽고 고쳐요. 마지막 동기화 <b id="sharedUpdated">—</b></p>
+      </div>
+      <div class="shared-actions">
+        <span class="chip" id="sharedState" data-tone="wait"><span class="sdot" aria-hidden="true"></span><span id="sharedStateText">불러오는 중</span></span>
+        <button class="btn btn--ghost btn--sm" type="button" id="sharedRefresh">
+          <svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg>새로고침
+        </button>
+      </div>
+    </div>
+
+    <div class="shared-groups" id="sharedGroups" aria-live="polite">
+      <p class="shared-loading">공유 작업 보드를 불러오는 중이에요…</p>
+    </div>
+
+    <p class="shared-foot">
+      <span>📄 <a href="./tasks.json" target="_blank" rel="noopener">tasks.json 원본</a></span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>🗂️ <a href="https://github.com/irudaon/pickle-hq" target="_blank" rel="noopener">GitHub 저장소</a></span>
+      <span class="spacer"></span>
+      <span id="sharedStamp">기준 시각 Asia/Seoul</span>
+    </p>
+  </div>
+</section>
 
 <!-- ══ 하단: 직접 쓰는 도구 ══ -->
 <section class="work" aria-labelledby="workTitle">
@@ -876,7 +1004,7 @@
           </div>
           <label class="field">
             <span class="field-label">지금 하는 일</span>
-            <input id="noteButter" type="text" maxlength="60" placeholder="예: 여행·일정 확인" autocomplete="off">
+            <input id="noteButter" type="text" maxlength="60" placeholder="예: 새로 배정된 일" autocomplete="off">
           </label>
           <div class="seg" role="group" aria-label="버터 상태">
             <button class="seg-btn" type="button" data-member="butter" data-state="작업 중">작업 중</button>
@@ -1017,24 +1145,24 @@
         ['오늘 08:03', '버터와 연결 완료 — 메일·쇼핑은 후추, 여행·일정은 버터로 역할을 나눠 인계했어요.']
       ],
       now: [
-        '다이소 재고 첫 조회 준비 (오전 10:00)',
+        '다이소 재고 13:00 회차까지 30분 간격 확인',
         '아시아나 8월 좌석 30분 간격 감시 유지',
-        '결제선생 답장·이루다카드 오류 메일 확인'
+        '답장 대기 메일과 보안 알림 확인'
       ]
     },
     butter: {
       emoji: '☕', title: '브런치 바 · 버터', who: '버터', whoTone: 'wait',
-      role: '서브 비서 · 여행·일정', state: '대기 중', tone: 'wait',
-      lead: '여행·일정 파트를 맡아 아시아나 좌석과 픽업 동선을 보고 있어요.',
+      role: '서브 비서 · 대기', state: '대기 중', tone: 'wait',
+      lead: '아직 배정된 담당 업무 없이 대기하고 있어요. 새 일이 생기면 후추가 정리해 인계해요.',
       reports: [
         ['오늘 08:03', '후추와 연결 — 첫인사 나누고 파트 분담을 맞췄어요.'],
-        ['오늘 08:04', '다이소 바구니 1호 10개·2호 5개를 받침대 픽업 때 같은 매장에서 함께 받도록 정리했어요.'],
-        ['오늘 08:06', '아시아나 8월 좌석 감시를 넘겨받아 다음 회차부터 함께 봐요.']
+        ['오늘 08:04', '다이소 받침대와 바구니를 같은 매장에서 함께 받도록 정리한 내용을 넘겨받았어요.'],
+        ['오늘', '아시아나 좌석·다이소 재고 감시는 후추 담당으로 돌아갔어요. 새 업무가 생기면 배정받아요.']
       ],
       now: [
-        '2027년 8월 15~21일 2인 비즈니스 좌석 확인',
-        '검단·발산·우장산점 픽업 동선 정리',
-        '2027년 5~6월 대안 시기 후보 유지'
+        '새 업무 배정 대기',
+        '인계받은 내용 정리 유지',
+        '긴급한 건이 생기면 바로 투입'
       ]
     },
     meeting: {
@@ -1073,17 +1201,17 @@
       lead: '답장이 오래 걸리는 건과 반복 오류를 따로 모아 두고 있어요.',
       reports: [
         ['11월 9일', '결제선생 파트너 제휴 — 페이민트 담당자가 “내부 검토 후 회신”한 뒤 19일째 답장이 없어요.'],
-        ['11월 13~25일', '이루다카드 스크립트(waSyncTick) 실행 시간 초과 오류 알림이 반복해서 쌓였어요.'],
+        ['11월 13~25일', '학원 쪽 스크립트(waSyncTick) 실행 시간 초과 오류 알림이 반복해서 쌓였어요.'],
         ['오늘 05:15', '패션플러스 말본골프 티셔츠 반품 메일을 확인해 브리핑에 담았어요.']
       ],
       now: [
         '결제선생 확인 메일 초안 대기',
-        '이루다카드 오류 로그 정리',
+        '학원 쪽 오류 로그 정리',
         '반품 알림 다음 회차 확인'
       ]
     },
     travel: {
-      emoji: '✈️', title: '여행·일정', who: '버터', whoTone: 'wait',
+      emoji: '✈️', title: '여행·일정', who: '후추', whoTone: 'watch',
       role: '마일리지 좌석 · 일정', state: '감시 중', tone: 'watch',
       lead: '아시아나 2027년 8월 좌석을 30분마다 확인하고 있어요.',
       reports: [
@@ -1108,7 +1236,7 @@
     return {
       tasks: [
         { id: uid(), title: '다이소 모니터 받침대·바구니 감시 (10개 픽업)', assignee: '후추', done: false, createdAt: now - 10800000 },
-        { id: uid(), title: '아시아나 8월 15~21일 비즈니스 2인 좌석 감시', assignee: '버터', done: false, createdAt: now - 18000000 },
+        { id: uid(), title: '아시아나 8월 15~21일 비즈니스 2인 좌석 감시', assignee: '후추', done: false, createdAt: now - 18000000 },
         { id: uid(), title: '결제선생 답장 확인 메일 초안', assignee: '후추', done: false, createdAt: now - 5400000 }
       ],
       messages: [],
@@ -1756,6 +1884,170 @@
     toast(tag + ' 를 채팅창에 불러 뒀어요');
   }
 
+  /* ── 공유 작업 보드 (tasks.json · GitHub) ── */
+  var sharedData = null;
+  var sharedLoading = false;
+
+  function sharedTime(iso) {
+    if (!iso) { return '—'; }
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return String(iso); }
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    var h = d.getHours();
+    var ampm = h < 12 ? '오전' : '오후';
+    var hh = h % 12 === 0 ? 12 : h % 12;
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + days[d.getDay()] + ') ' +
+      ampm + ' ' + hh + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function sharedStateChip(tone, text) {
+    var chip = $('#sharedState');
+    var label = $('#sharedStateText');
+    if (chip) { chip.dataset.tone = tone; }
+    if (label) { label.textContent = text; }
+  }
+
+  function sharedEl(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) { node.className = cls; }
+    if (text != null) { node.textContent = text; }
+    return node;
+  }
+
+  function sharedJobNode(t) {
+    var status = t.status || '대기 중';
+    var card = sharedEl('article', 'job');
+
+    var top = sharedEl('div', 'job-top');
+    top.appendChild(sharedEl('h4', 'job-title', t.title || '(제목 없음)'));
+    var pill = sharedEl('span', 'st-pill', status);
+    pill.dataset.status = status;
+    top.appendChild(pill);
+    card.appendChild(top);
+
+    var meta = sharedEl('p', 'job-meta');
+    var cycle = sharedEl('span');
+    cycle.appendChild(document.createTextNode('주기 '));
+    cycle.appendChild(sharedEl('b', null, t.schedule || '—'));
+    meta.appendChild(cycle);
+    meta.appendChild(sharedEl('span', 'dot', '●'));
+    var checked = sharedEl('span');
+    checked.appendChild(document.createTextNode('마지막 확인 '));
+    checked.appendChild(sharedEl('b', null, sharedTime(t.last_checked)));
+    meta.appendChild(checked);
+    card.appendChild(meta);
+
+    if (t.last_result) {
+      var result = sharedEl('div', 'job-result');
+      result.appendChild(sharedEl('span', 'lbl', '최근 결과'));
+      result.appendChild(document.createTextNode(t.last_result));
+      card.appendChild(result);
+    }
+
+    if (t.instructions) {
+      var more = sharedEl('details', 'job-more');
+      more.appendChild(sharedEl('summary', null, '지시 내용 보기'));
+      more.appendChild(sharedEl('p', null, t.instructions));
+      card.appendChild(more);
+    }
+    return card;
+  }
+
+  function renderSharedBoard() {
+    var wrap = $('#sharedGroups');
+    if (!wrap) { return; }
+    wrap.textContent = '';
+
+    if (!sharedData || !Array.isArray(sharedData.tasks)) {
+      var none = sharedEl('p', 'shared-loading');
+      none.innerHTML = '아직 불러온 작업이 없어요.<br><strong>오른쪽 위 새로고침을 눌러 주세요.</strong>';
+      wrap.appendChild(none);
+      return;
+    }
+
+    var names = ['후추', '버터'];
+    if (sharedData.members && typeof sharedData.members === 'object') {
+      Object.keys(sharedData.members).forEach(function (k) {
+        if (names.indexOf(k) < 0) { names.push(k); }
+      });
+    }
+    sharedData.tasks.forEach(function (t) {
+      if (t && t.assigned_to && names.indexOf(t.assigned_to) < 0) { names.push(t.assigned_to); }
+    });
+
+    names.forEach(function (name) {
+      var meta = (sharedData.members && sharedData.members[name]) || {};
+      var key = name === '후추' ? 'huchu' : (name === '버터' ? 'butter' : 'other');
+      var glyph = key === 'huchu' ? 'ㅎ' : (key === 'butter' ? 'ㅂ' : name.charAt(0));
+      var mine = sharedData.tasks.filter(function (t) { return t && t.assigned_to === name; });
+
+      var col = sharedEl('article', 'person person--' + key);
+
+      var head = sharedEl('div', 'person-head');
+      var badge = sharedEl('span', 'glyph glyph--' + key, glyph);
+      badge.setAttribute('aria-hidden', 'true');
+      head.appendChild(badge);
+
+      var who = sharedEl('div');
+      var title = sharedEl('h3', 'person-name', name);
+      title.appendChild(sharedEl('span', 'role', meta.role || (name === '버터' ? '서브 비서' : '메인 비서')));
+      who.appendChild(title);
+      if (meta.state) { who.appendChild(sharedEl('p', 'person-sub', '상태 · ' + meta.state)); }
+      head.appendChild(who);
+      head.appendChild(sharedEl('span', 'person-count', mine.length + '건'));
+      col.appendChild(head);
+
+      if (meta.note) { col.appendChild(sharedEl('p', 'person-note', meta.note)); }
+
+      if (!mine.length) {
+        var empty = sharedEl('p', 'person-empty');
+        empty.innerHTML = '아직 배정된 작업이 없어요.<br><strong>새 업무가 생기면 이곳에 표시돼요.</strong>';
+        col.appendChild(empty);
+      } else {
+        mine.forEach(function (t) { col.appendChild(sharedJobNode(t)); });
+      }
+      wrap.appendChild(col);
+    });
+  }
+
+  function loadSharedBoard(manual) {
+    if (sharedLoading) { return; }
+    var wrap = $('#sharedGroups');
+    var btn = $('#sharedRefresh');
+    sharedLoading = true;
+    if (manual || !sharedData) {
+      sharedStateChip('wait', manual ? '새로고침 중…' : '불러오는 중');
+    }
+    if (btn) { btn.disabled = true; }
+
+    fetch('./tasks.json?ts=' + Date.now(), { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) { throw new Error('HTTP ' + res.status); }
+      return res.json();
+    }).then(function (data) {
+      sharedData = data;
+      renderSharedBoard();
+      sharedStateChip('live', '연결됨');
+      var updated = $('#sharedUpdated');
+      if (updated) { updated.textContent = sharedTime(data.updated_at); }
+      var stamp = $('#sharedStamp');
+      if (stamp) { stamp.textContent = 'tasks.json 기준 · ' + sharedTime(data.updated_at) + ' 갱신'; }
+      if (manual) { toast('공유 작업 보드를 새로고침했어요.'); }
+    }).catch(function (err) {
+      sharedStateChip('err', '불러오기 실패');
+      if (wrap) {
+        wrap.textContent = '';
+        var fail = sharedEl('p', 'shared-loading');
+        fail.innerHTML = 'tasks.json을 불러오지 못했어요.<br><strong>배포된 주소(irudaon.github.io/pickle-hq)에서 열면 바로 보여요.</strong>';
+        wrap.appendChild(fail);
+      }
+      if (manual) { toast('불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.'); }
+      console.warn('[pickle-hq] tasks.json 불러오기 실패:', err.message);
+    }).then(function () {
+      sharedLoading = false;
+      if (btn) { btn.disabled = false; }
+    });
+  }
+
   /* ── UI 바인딩 ─────────────────────────── */
   function bind() {
     $('#taskForm').addEventListener('submit', function (ev) {
@@ -1802,6 +2094,8 @@
     $$('.mention-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { insertMention(btn.dataset.mention); });
     });
+
+    $('#sharedRefresh').addEventListener('click', function () { loadSharedBoard(true); });
 
     /* 움직임 토글 */
     var toggle = $('#motionToggle');
@@ -1892,7 +2186,9 @@
     });
 
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && dbUrl) { pullRemote(); }
+      if (document.hidden) { return; }
+      if (dbUrl) { pullRemote(); }
+      loadSharedBoard(false);
     });
 
     window.addEventListener('resize', function () { setSync(syncMode); });
@@ -2033,6 +2329,10 @@
     }
 
     setInterval(renderDates, 30000);
+    loadSharedBoard(false);
+    setInterval(function () {
+      if (!document.hidden) { loadSharedBoard(false); }
+    }, 60000);
 
     window.PickleHQ = {
       getState: function () { return JSON.parse(JSON.stringify(state)); },
@@ -2040,6 +2340,7 @@
       sendMessage: sendMessage,
       setStatus: setStatus,
       openPart: openPart,
+      loadSharedBoard: function () { loadSharedBoard(true); },
       mode: function () { return dbUrl ? 'firebase' : 'local'; }
     };
     window.__HQ_OK__ = true;
