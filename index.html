@@ -202,15 +202,15 @@
   .pbadge[data-part="academy"]{--x:55%;--y:70%}
   .pbadge[data-part="travel"]{--x:74%;--y:76%}
 
-  /* 학원 데스크 · 이루다학원 비서 자리 */
+  /* 이루다학원 비서 자리 */
   .pseat{
-    position:absolute;left:39%;top:53.4%;
+    position:absolute;left:69.5%;top:51%;
     transform:translate(-50%,-50%);
-    width:46px;height:46px;padding:0;border:0;background:none;cursor:pointer;
+    width:42px;height:42px;padding:0;border:0;background:none;cursor:pointer;
     display:block;z-index:3;
   }
   .pseat-face{
-    display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
     background:var(--navy);color:#FFFDF8;font-size:18px;font-weight:800;line-height:1;
     box-shadow:0 0 0 3px rgba(255,253,248,.94),0 14px 24px -14px rgba(38,56,92,.95);
     transition:transform .16s ease,box-shadow .16s ease;
@@ -813,8 +813,8 @@
     .pbadge[data-part="shopping"]{--x:28%;--y:62%}
     .pbadge[data-part="academy"]{--x:54%;--y:68%}
     .pbadge[data-part="travel"]{--x:80%;--y:82%}
-    .pseat{left:38.5%;top:52.4%;width:36px;height:36px}
-    .pseat-face{width:36px;height:36px;font-size:15px}
+    .pseat{left:69%;top:50.5%;width:34px;height:34px}
+    .pseat-face{width:34px;height:34px;font-size:14px}
     .pseat-tag{font-size:9.8px;padding:3px 7px;top:calc(100% + 5px)}
     .figcap{font-size:10px}
     .routines{gap:8px;margin-top:14px}
@@ -916,9 +916,9 @@
         <button class="pbadge" type="button" data-part="shopping">🛍️ 최저가·쇼핑</button>
         <button class="pbadge" type="button" data-part="academy">🏫 학원·메일</button>
         <button class="pbadge" type="button" data-part="travel">✈️ 여행·일정</button>
-        <button class="pseat" type="button" data-part="iruda" aria-label="학원 데스크 · 이루다학원 비서 — 최근 보고 보기">
+        <button class="pseat" type="button" data-part="iruda" aria-label="이루다학원 비서 자리 — 최근 보고 보기">
           <span class="pseat-face" aria-hidden="true">이</span>
-          <span class="pseat-tag">🏫 학원 데스크 · 이루다학원 비서</span>
+          <span class="pseat-tag">🏫 이루다학원 비서</span>
         </button>
       </div>
       <figcaption class="figcap"><span class="tick" aria-hidden="true">●</span>방이나 파트 배지를 탭하면 오늘 기준 진행 현황이 열려요</figcaption>
@@ -1374,7 +1374,7 @@
       ]
     },
     iruda: {
-      emoji: '🏫', title: '학원 데스크 · 이루다학원 비서', who: '이루다학원 비서', whoTone: 'academy',
+      emoji: '🏫', title: '학원 자리 · 이루다학원 비서', who: '이루다학원 비서', whoTone: 'academy',
       role: '학원 비서 · 대기', state: '대기 중', tone: 'wait',
       lead: '이루다학원(@irudaon) 님의 개인 비서로 이 비서실에 자리를 잡았어요. 학원 쪽 일감을 인계받으면 바로 움직여요.',
       reports: [
